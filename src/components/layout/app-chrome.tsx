@@ -3,6 +3,7 @@
 import { useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { Header } from "./header";
 import { Footer } from "./footer";
+import { MusicDock } from "./music-dock";
 import { Loader3D } from "@/components/3d/loader-3d";
 import { useDemo } from "@/components/providers/demo-provider";
 import { usePathname } from "next/navigation";
@@ -23,6 +24,10 @@ export function AppChrome({ children }: { children: ReactNode }) {
     if (monte && reduireAnimations && !loaderTermine) setLoaderTermine(true);
   }, [monte, reduireAnimations, loaderTermine, setLoaderTermine]);
 
+  useEffect(() => {
+    if (loaderTermine) window.dispatchEvent(new Event("ebene:charge"));
+  }, [loaderTermine]);
+
   const masquerChrome = SANS_CHROME.some((p) => pathname.startsWith(p));
 
   return (
@@ -33,6 +38,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
       {!masquerChrome && <Header />}
       <main id="contenu-principal">{children}</main>
       {!masquerChrome && <Footer />}
+      {!masquerChrome && monte && <MusicDock />}
     </>
   );
 }

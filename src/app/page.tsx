@@ -1,5 +1,29 @@
-import { HomeExperience } from "@/components/home/home-experience";
+import { Hero } from "@/components/home/hero";
+import {
+  CallToAction,
+  Diaspora,
+  Figures,
+  FlorentTeaser,
+  ModelesTeaser,
+  Process,
+  RealisationsTeaser,
+  ServicesMarquee,
+  Statement,
+} from "@/components/home/sections";
 
 export default function HomePage() {
-  return <HomeExperience />;
+  return (
+    <>
+      <Hero />
+      <ServicesMarquee />
+      <Statement />
+      <Process />
+      <ModelesTeaser />
+      <Figures />
+      <FlorentTeaser />
+      <RealisationsTeaser />
+      <Diaspora />
+      <CallToAction />
+    </>
+  );
 }

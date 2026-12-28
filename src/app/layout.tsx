@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Martian_Mono } from "next/font/google";
+import { Martian_Mono, Montserrat, Oswald } from "next/font/google";
 import "./globals.css";
 import { DemoProvider } from "@/components/providers/demo-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
@@ -9,6 +9,20 @@ const martianMono = Martian_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
+});
+
+const oswald = Oswald({
+  variable: "--font-oswald",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const SITE_URL = "https://ebene.myoctogone.com";
@@ -41,14 +55,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${martianMono.variable} h-full antialiased`}>
-      <head>
-        <link rel="preconnect" href="https://api.fontshare.com" />
-        <link
-          rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600,700&display=swap"
-        />
-      </head>
+    <html lang="fr" className={`${martianMono.variable} ${oswald.variable} ${montserrat.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-aubier text-ebene">
         <a
           href="#contenu-principal"
