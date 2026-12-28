@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LogoMark } from "./logo-mark";
 import { useDemo } from "@/components/providers/demo-provider";
 import { cn } from "@/lib/utils";
@@ -27,15 +27,23 @@ const PROFILS: { id: Profil; label: string; href: string }[] = [
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const { profil, setProfil, reduireAnimations, setReduireAnimations } = useDemo();
   const [menuOuvert, setMenuOuvert] = useState(false);
   const immersif = pathname === "/";
+
+  function changerProfil(id: Profil) {
+    setProfil(id);
+    const cible = PROFILS.find((p) => p.id === id);
+    if (cible) router.push(cible.href as never);
+  }
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6",
-        immersif ? "text-aubier mix-blend-difference" : "bg-aubier/90 text-ebene backdrop-blur"
+        "bg-aubier/95 text-ebene backdrop-blur",
+        immersif && "lg:bg-transparent lg:text-aubier lg:mix-blend-difference lg:backdrop-blur-none"
       )}
     >
       <Link href="/" className="flex items-center gap-2 font-display text-lg tracking-tight">
@@ -69,7 +77,7 @@ export function Header() {
         <select
           aria-label="Profil de démonstration"
           value={profil}
-          onChange={(e) => setProfil(e.target.value as Profil)}
+          onChange={(e) => changerProfil(e.target.value as Profil)}
           className="hidden rounded-full border border-current/30 bg-transparent px-3 py-1.5 font-mono-plan text-[11px] sm:block"
         >
           {PROFILS.map((p) => (
@@ -80,8 +88,15 @@ export function Header() {
         </select>
 
         <Link
+          href="/connexion"
+          className="hidden rounded-full border border-current/30 px-4 py-2 font-mono-plan text-xs uppercase tracking-wider transition-opacity hover:opacity-70 sm:block"
+        >
+          Connexion
+        </Link>
+
+        <Link
           href="/devis"
-          className="rounded-full bg-laterite px-4 py-2 font-mono-plan text-xs uppercase tracking-wider text-aubier transition-opacity hover:opacity-90"
+          className="rounded-full bg-laterite px-4 py-2 font-mono-plan text-xs uppercase tracking-wider text-ebene transition-opacity hover:opacity-90"
         >
           Devis
         </Link>
@@ -105,11 +120,11 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-          <div className="mt-2 flex items-center justify-between font-mono-plan text-xs">
+          <div className="mt-2 flex items-center justify-between gap-2 font-mono-plan text-xs">
             <select
               aria-label="Profil de démonstration"
               value={profil}
-              onChange={(e) => setProfil(e.target.value as Profil)}
+              onChange={(e) => changerProfil(e.target.value as Profil)}
               className="rounded-full border border-ebene/30 px-3 py-1.5"
             >
               {PROFILS.map((p) => (
@@ -118,6 +133,9 @@ export function Header() {
                 </option>
               ))}
             </select>
+            <Link href="/connexion" className="rounded-full border border-ebene/30 px-3 py-1.5" onClick={() => setMenuOuvert(false)}>
+              Connexion
+            </Link>
           </div>
         </div>
       )}

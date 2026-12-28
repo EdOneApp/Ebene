@@ -209,6 +209,17 @@ body {
   animation: eb-marquee 32s linear infinite;
 }
 
+/* iOS Safari zoome automatiquement la page au focus d'un champ affiché à moins de
+   16px : on relève la taille sur mobile uniquement, sans toucher à l'affichage desktop
+   ni au zoom manuel de l'utilisateur (toujours possible, requis par le niveau WCAG visé). */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

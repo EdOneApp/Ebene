@@ -1,9 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check, ArrowRight, ArrowUpRight, MoveHorizontal, Video, ShieldCheck, MonitorPlay, Clapperboard } from "lucide-react";
 import { Reveal, SplitWords } from "@/components/ui/reveal";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -18,8 +16,6 @@ import { Badge } from "@/components/ui/badge";
 import { POLES, STEPS, ZONES, RENOVATIONS, SERVICES_MARQUEE_ITEMS, TERRAINS_COUNT } from "@/lib/home-data";
 import { REALISATIONS } from "@/lib/demo-data";
 import { IMAGES } from "@/lib/images";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function ServicesMarquee() {
   return (
@@ -129,23 +125,38 @@ function PoleCard({ pole, i }: { pole: (typeof POLES)[number]; i: number }) {
 export function Process() {
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const [distance, setDistance] = useState(0);
+
   useEffect(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 768px)", () => {
-      const el = track.current!;
-      const tween = gsap.to(el, {
-        x: () => -(el.scrollWidth - window.innerWidth),
-        ease: "none",
-        scrollTrigger: { trigger: wrap.current, start: "top top", end: () => `+=${el.scrollWidth - window.innerWidth}`, pin: true, scrub: 1, invalidateOnRefresh: true },
-      });
-      return () => tween.kill();
-    });
-    return () => mm.revert();
+    function measure() {
+      if (track.current) setDistance(Math.max(0, track.current.scrollWidth - window.innerWidth));
+    }
+    measure();
+    const ro = new ResizeObserver(measure);
+    if (track.current) ro.observe(track.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
+
+  // Le défilement horizontal est obtenu avec `position: sticky` (CSS) + une valeur
+  // liée au scroll (motion), jamais avec le pin DOM de GSAP ScrollTrigger : ce dernier
+  // déplace lui-même des nœuds hors du contrôle de React, ce qui provoque un conflit
+  // (`removeChild`) quand on change de page pendant que la section est montée.
+  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
+  const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+
   return (
-    <section ref={wrap} className="eb-noise relative overflow-hidden bg-ebene text-white">
+    <section ref={wrap} className="eb-noise relative overflow-hidden bg-ebene text-white md:h-[400vh]">
       <div className="eb-blueprint absolute inset-0 opacity-60" />
-      <div ref={track} className="relative flex flex-col gap-6 px-5 py-24 md:h-[100svh] md:w-max md:flex-row md:items-center md:gap-8 md:px-[8vw] md:py-0">
+      <div className="md:sticky md:top-0 md:flex md:h-screen md:items-center md:overflow-hidden">
+      <motion.div
+        ref={track}
+        style={{ x }}
+        className="relative flex flex-col gap-6 px-5 py-24 md:h-auto md:w-max md:flex-row md:items-center md:gap-8 md:px-[8vw] md:py-0"
+      >
         <div className="md:w-[34vw] md:shrink-0 md:pr-10">
           <Eyebrow light>La méthode Ébène</Eyebrow>
           <h2 className="font-display text-[clamp(44px,6vw,96px)] font-bold uppercase leading-[0.9]">
@@ -177,6 +188,7 @@ export function Process() {
             Lancer mon projet <ArrowRight size={16} />
           </MagneticButton>
         </div>
+      </motion.div>
       </div>
     </section>
   );
