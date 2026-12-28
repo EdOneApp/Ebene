@@ -3,6 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/ui/page-hero";
 import { getServiceBySlug, SERVICES } from "@/lib/demo-data";
+import { IMAGES } from "@/lib/images";
+
+const HERO_PAR_NUMERO: Record<number, string> = {
+  1: IMAGES.planMains,
+  2: IMAGES.terrain3,
+  3: IMAGES.planFenetres,
+  4: IMAGES.chantier1,
+  5: IMAGES.chantier6,
+  6: IMAGES.maisonPiscineJardin,
+  7: IMAGES.interieur1,
+};
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -22,14 +33,19 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   return (
     <>
-      <PageHero kicker={`Service ${String(service.numero).padStart(2, "0")} / 07`} titre={service.nom} description={service.accroche}>
-        <p className="mt-6 max-w-xl font-mono-plan text-xs uppercase tracking-wider text-beton">
+      <PageHero
+        kicker={`Service ${String(service.numero).padStart(2, "0")} / 07`}
+        titre={service.nom}
+        description={service.accroche}
+        image={HERO_PAR_NUMERO[service.numero] ?? IMAGES.planMains}
+      >
+        <p className="mt-6 max-w-xl font-mono-plan text-xs uppercase tracking-wider text-aubier/80">
           Pour : {service.public}
         </p>
       </PageHero>
 
-      <section className="mx-auto grid max-w-5xl gap-12 px-6 py-16 sm:px-12 lg:grid-cols-2">
-        <div>
+      <section className="mx-auto grid max-w-5xl gap-8 px-6 py-16 sm:px-12 lg:grid-cols-2">
+        <div className="card-elevated p-7">
           <h2 className="font-display text-2xl">Ce qui est inclus</h2>
           <ul className="mt-4 space-y-2">
             {service.inclus.map((item) => (
@@ -39,7 +55,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             ))}
           </ul>
         </div>
-        <div>
+        <div className="card-elevated p-7">
           <h2 className="font-display text-2xl">Ce qui ne l&apos;est pas</h2>
           <ul className="mt-4 space-y-2">
             {service.exclus.map((item) => (
@@ -74,9 +90,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </ul>
 
         <h2 className="mt-14 font-display text-2xl">Questions fréquentes</h2>
-        <div className="mt-6 divide-y divide-ebene/10">
+        <div className="mt-6 flex flex-col gap-3">
           {service.faq.map((f) => (
-            <div key={f.q} className="py-5">
+            <div key={f.q} className="card-elevated p-5">
               <p className="font-display text-lg">{f.q}</p>
               <p className="mt-2 text-beton">{f.r}</p>
             </div>

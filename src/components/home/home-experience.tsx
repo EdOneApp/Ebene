@@ -9,6 +9,7 @@ import { useDemo } from "@/components/providers/demo-provider";
 import { SCENES } from "./scenes-data";
 import { cn } from "@/lib/utils";
 import { HomeStatic } from "./home-static";
+import { img } from "@/lib/images";
 
 function sceneWeight(continuous: number, index: number) {
   const d = Math.abs(continuous - index);
@@ -72,9 +73,26 @@ export function HomeExperience() {
   return (
     <div ref={containerRef} className="relative" style={{ height: `${SCENES.length * 100}vh` }}>
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-ebene">
+        {SCENES.map((scene, i) => {
+          if (!scene.image) return null;
+          const weight = sceneWeight(continuous, i);
+          if (weight < 0.02) return null;
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={scene.id}
+              src={img(scene.image, 1800, 55)}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover"
+              style={{ opacity: weight * 0.4 }}
+            />
+          );
+        })}
+
         <HouseCanvas className="absolute inset-0" progress={houseProgress} autoRotate />
 
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ebene/80 via-transparent to-ebene/30" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ebene/85 via-ebene/20 to-ebene/50" />
 
         {SCENES.map((scene, i) => {
           const weight = sceneWeight(continuous, i);

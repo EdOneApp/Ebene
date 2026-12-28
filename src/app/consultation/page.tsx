@@ -5,6 +5,7 @@ import { Cote } from "@/components/ui/cote";
 import { getServiceBySlug } from "@/lib/demo-data";
 import { formatFcfa } from "@/lib/utils";
 import { ConsultationBooking } from "@/components/consultation/consultation-booking";
+import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Consultation",
@@ -20,6 +21,7 @@ export default function ConsultationPage() {
         kicker="Offre payante"
         titre="La consultation"
         description="Un entretien d'une heure pour cadrer le besoin, le budget et la marche à suivre — avant tout engagement."
+        image={IMAGES.planOutils}
         enfants={
           <div className="mt-6 flex flex-wrap gap-6">
             <Cote label="Tarif" value={formatFcfa(200_000)} />

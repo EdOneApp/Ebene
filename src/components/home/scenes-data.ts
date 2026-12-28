@@ -1,3 +1,5 @@
+import { IMAGES } from "@/lib/images";
+
 export type Scene = {
   id: string;
   numero: number;
@@ -6,6 +8,8 @@ export type Scene = {
   texte: string;
   action?: { href: string; label: string };
   houseProgress: number;
+  /** Clé de `@/lib/images` — ambiance photographique en arrière-plan, derrière la maquette 3D. */
+  image?: string;
 };
 
 export const SCENES: Scene[] = [
@@ -25,6 +29,7 @@ export const SCENES: Scene[] = [
     texte: "Survol d'une parcelle : bornes et cotes apparaissent. Un terrain vérifié est le premier rempart contre le litige.",
     houseProgress: 0.06,
     action: { href: "/terrains", label: "Voir les terrains" },
+    image: IMAGES.terrain3,
   },
   {
     id: "le-plan",
@@ -34,6 +39,7 @@ export const SCENES: Scene[] = [
     texte: "Le plan 2D se redresse et devient une maquette. Chaque mètre carré porte un montant.",
     houseProgress: 0.24,
     action: { href: "/modeles", label: "Voir les modèles" },
+    image: IMAGES.planEtale,
   },
   {
     id: "le-gros-oeuvre",
@@ -42,6 +48,7 @@ export const SCENES: Scene[] = [
     comprendre: "Suivi du chantier",
     texte: "Fondations, poteaux, murs et toiture s'assemblent. La maison tient debout.",
     houseProgress: 0.5,
+    image: IMAGES.chantier2,
   },
   {
     id: "le-second-oeuvre",
@@ -50,6 +57,7 @@ export const SCENES: Scene[] = [
     comprendre: "Coordination des corps de métier",
     texte: "Électricité, plomberie, menuiseries : chaque corps de métier trouve sa place.",
     houseProgress: 0.68,
+    image: IMAGES.chantier7,
   },
   {
     id: "les-finitions",
@@ -59,6 +67,7 @@ export const SCENES: Scene[] = [
     texte: "Carrelage, peinture et déco changent au toucher. La maison prend son caractère.",
     houseProgress: 0.88,
     action: { href: "/configurateur", label: "Essayer le configurateur" },
+    image: IMAGES.interieur1,
   },
   {
     id: "la-livraison",
@@ -68,6 +77,7 @@ export const SCENES: Scene[] = [
     texte: "La maison s'éclaire à la tombée du jour. La caméra entre : c'est fini, et c'est chez vous.",
     houseProgress: 1,
     action: { href: "/realisations", label: "Voir les réalisations" },
+    image: IMAGES.maisonDusk,
   },
   {
     id: "florent",

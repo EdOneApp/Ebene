@@ -5,6 +5,21 @@ import Link from "next/link";
 import { TERRAINS } from "@/lib/demo-data";
 import { formatFcfa } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { CardImage } from "@/components/ui/card-image";
+import { IMAGES } from "@/lib/images";
+
+const IMAGE_PAR_TERRAIN: Record<string, string> = {
+  "bingerville-1": IMAGES.terrain1,
+  "anyama-1": IMAGES.pisteLateritique1,
+  "bouake-1": IMAGES.terrain2,
+  "yamoussoukro-1": IMAGES.terrain3,
+  "grand-bassam-1": IMAGES.terrain4,
+  "dabou-1": IMAGES.pisteLateritique2,
+  "abidjan-songon-1": IMAGES.terrain5,
+  "bonoua-1": IMAGES.terrain6,
+  "daoukro-1": IMAGES.terrain7,
+  "assinie-1": IMAGES.terrain8,
+};
 
 const VILLES = ["toutes", ...Array.from(new Set(TERRAINS.map((t) => t.ville)))] as const;
 
@@ -109,22 +124,25 @@ export function TerrainsListe() {
               <Link
                 key={t.slug}
                 href={`/terrains/${t.slug}`}
-                className="group flex flex-col gap-4 rounded-2xl border border-ebene/10 p-6 transition-colors hover:border-laterite/50"
+                className="group flex flex-col gap-4 overflow-hidden rounded-2xl p-2 card-elevated"
               >
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl group-hover:text-laterite">
-                    {t.ville} — {t.quartier}
-                  </h3>
-                  <Badge tone={complets ? "neutre" : "laterite"}>
-                    {complets ? "documents complets" : "à vérifier"}
-                  </Badge>
+                <div className="relative">
+                  <CardImage src={IMAGE_PAR_TERRAIN[t.slug] ?? IMAGES.terrain1} className="rounded-lg" />
+                  <span className="absolute right-2 top-2">
+                    <Badge tone={complets ? "neutre" : "laterite"}>
+                      {complets ? "documents complets" : "à vérifier"}
+                    </Badge>
+                  </span>
                 </div>
-                <div className="flex flex-wrap gap-4 font-mono-plan text-xs text-bleu-plan">
+                <h3 className="px-2 font-display text-xl group-hover:text-laterite">
+                  {t.ville} — {t.quartier}
+                </h3>
+                <div className="flex flex-wrap gap-4 px-2 font-mono-plan text-xs text-bleu-plan">
                   <span>{t.surfaceM2} m²</span>
                   <span>{t.acces}</span>
                   <span>{t.reseaux.join(", ")}</span>
                 </div>
-                <p className="font-mono-plan text-sm text-laterite">{formatFcfa(t.prixFcfa)}</p>
+                <p className="px-2 pb-2 font-mono-plan text-sm text-laterite">{formatFcfa(t.prixFcfa)}</p>
               </Link>
             );
           })}

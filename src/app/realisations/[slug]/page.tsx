@@ -8,6 +8,24 @@ import { Badge } from "@/components/ui/badge";
 import { HouseCanvas } from "@/components/3d/house-canvas";
 import { AvantApres } from "@/components/realisations/avant-apres";
 import { cn } from "@/lib/utils";
+import { IMAGES } from "@/lib/images";
+
+const AVANT_PAR_SLUG: Record<string, string> = {
+  "maison-florent-bouake": IMAGES.chantier3,
+  "villa-adjame": IMAGES.chantier6,
+  "duplex-locatif-anyama": IMAGES.chantier4,
+  "residence-yamoussoukro": IMAGES.chantier6,
+  "maison-bingerville": IMAGES.chantier2,
+  "maison-grand-bassam": IMAGES.chantier7,
+};
+const APRES_PAR_SLUG: Record<string, string> = {
+  "maison-florent-bouake": IMAGES.maisonBlancBrun,
+  "villa-adjame": IMAGES.maisonDeuxEtages,
+  "duplex-locatif-anyama": IMAGES.maisonBlancheModerne,
+  "residence-yamoussoukro": IMAGES.maisonBlancheCiel,
+  "maison-bingerville": IMAGES.maisonLumiere,
+  "maison-grand-bassam": IMAGES.maisonPiscineJardin,
+};
 
 export function generateStaticParams() {
   return REALISATIONS.map((r) => ({ slug: r.slug }));
@@ -56,7 +74,11 @@ export default async function EtudeDeCasPage({ params }: { params: Promise<{ slu
           </p>
         </div>
 
-        <AvantApres ville={realisation.ville} />
+        <AvantApres
+          ville={realisation.ville}
+          avantImage={AVANT_PAR_SLUG[realisation.slug] ?? IMAGES.chantier1}
+          apresImage={APRES_PAR_SLUG[realisation.slug] ?? IMAGES.maisonDusk}
+        />
       </div>
 
       <div className="mt-16 border-t border-ebene/10 pt-10">
@@ -110,7 +132,7 @@ export default async function EtudeDeCasPage({ params }: { params: Promise<{ slu
           <h2 className="font-display text-2xl">Réalisations proches</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {proches.map((r) => (
-              <Link key={r.slug} href={`/realisations/${r.slug}`} className="rounded-2xl border border-ebene/10 p-5 hover:border-laterite/50">
+              <Link key={r.slug} href={`/realisations/${r.slug}`} className="card-elevated p-5">
                 <h3 className="font-display text-lg">{r.titre}</h3>
                 <p className="mt-1 font-mono-plan text-xs text-beton">{r.ville}</p>
               </Link>

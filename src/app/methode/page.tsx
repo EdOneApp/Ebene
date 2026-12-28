@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { CONSTRUCTION_STAGES } from "@/lib/types";
+import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Méthode",
@@ -29,12 +30,13 @@ export default function MethodePage() {
         kicker="Méthode"
         titre="Onze étapes, un seul fil"
         description="Le même découpage sert au devis, au budget, au planning et au journal de chantier. Voici les étapes, et qui s'en occupe."
+        image={IMAGES.chantier1}
       />
 
       <section className="mx-auto max-w-5xl px-6 py-16 sm:px-12">
-        <ol className="flex flex-col divide-y divide-ebene/10">
+        <ol className="flex flex-col gap-4">
           {CONSTRUCTION_STAGES.map((stage, i) => (
-            <li key={stage.id} className="flex flex-col gap-3 py-8 sm:flex-row sm:items-start sm:gap-8">
+            <li key={stage.id} className="flex flex-col gap-3 rounded-2xl p-6 card-elevated sm:flex-row sm:items-start sm:gap-8">
               <span className="font-mono-plan text-sm text-laterite sm:w-10 sm:shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>

@@ -5,6 +5,19 @@ import Link from "next/link";
 import { MODELES } from "@/lib/demo-data";
 import { formatFcfa } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import { CardImage } from "@/components/ui/card-image";
+import { IMAGES } from "@/lib/images";
+
+const IMAGE_PAR_MODELE: Record<string, string> = {
+  latanier: IMAGES.maisonBlancBrun,
+  acajou: IMAGES.maisonBlancheCiel,
+  iroko: IMAGES.maisonPatio,
+  samba: IMAGES.maisonDeuxEtages,
+  fraké: IMAGES.maisonPiscineJardin,
+  tiama: IMAGES.maisonBlancheModerne,
+  doussié: IMAGES.maisonBlancheCiel2,
+  bété: IMAGES.maisonPiscineTransats,
+};
 
 export function ModelesCatalogue() {
   const [usage, setUsage] = useState<"tous" | "habiter" | "louer">("tous");
@@ -63,23 +76,26 @@ export function ModelesCatalogue() {
             <Link
               key={m.slug}
               href={`/modeles/${m.slug}`}
-              className="group flex flex-col gap-4 rounded-2xl border border-ebene/10 p-6 transition-colors hover:border-laterite/50"
+              className="group flex flex-col gap-4 overflow-hidden rounded-2xl p-2 card-elevated"
             >
-              <div className="flex items-center justify-between">
-                <h3 className="font-display text-xl group-hover:text-laterite">{m.nom}</h3>
-                <div className="flex gap-1">
+              <div className="relative">
+                <CardImage src={IMAGE_PAR_MODELE[m.slug] ?? IMAGES.maisonBlancheCiel} className="rounded-lg" />
+                <div className="absolute left-2 top-2 flex gap-1">
                   {m.usage.map((u) => (
                     <Badge key={u} tone={u === "louer" ? "bleu" : "neutre"}>{u}</Badge>
                   ))}
                 </div>
               </div>
-              <p className="text-sm text-beton">{m.description}</p>
-              <div className="mt-auto flex flex-wrap gap-4 font-mono-plan text-xs text-bleu-plan">
+              <div className="flex items-center justify-between px-2">
+                <h3 className="font-display text-xl group-hover:text-laterite">{m.nom}</h3>
+              </div>
+              <p className="px-2 text-sm text-beton">{m.description}</p>
+              <div className="mt-auto flex flex-wrap gap-4 px-2 font-mono-plan text-xs text-bleu-plan">
                 <span>{m.pieces} pièces</span>
                 <span>{m.niveaux} niveau{m.niveaux > 1 ? "x" : ""}</span>
                 <span>{m.surfaceM2} m²</span>
               </div>
-              <p className="font-mono-plan text-sm text-laterite">
+              <p className="px-2 pb-2 font-mono-plan text-sm text-laterite">
                 {formatFcfa(m.budgetMinFcfa)} — {formatFcfa(m.budgetMaxFcfa)}
               </p>
             </Link>

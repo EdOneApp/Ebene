@@ -7,6 +7,21 @@ import { Cote } from "@/components/ui/cote";
 import { Badge } from "@/components/ui/badge";
 import { CarteTerrain } from "@/components/terrains/carte-terrain";
 import { FavoriBouton } from "@/components/terrains/favori-bouton";
+import { CardImage } from "@/components/ui/card-image";
+import { IMAGES } from "@/lib/images";
+
+const IMAGE_PAR_TERRAIN: Record<string, string> = {
+  "bingerville-1": IMAGES.terrain1,
+  "anyama-1": IMAGES.pisteLateritique1,
+  "bouake-1": IMAGES.terrain2,
+  "yamoussoukro-1": IMAGES.terrain3,
+  "grand-bassam-1": IMAGES.terrain4,
+  "dabou-1": IMAGES.pisteLateritique2,
+  "abidjan-songon-1": IMAGES.terrain5,
+  "bonoua-1": IMAGES.terrain6,
+  "daoukro-1": IMAGES.terrain7,
+  "assinie-1": IMAGES.terrain8,
+};
 
 export function generateStaticParams() {
   return TERRAINS.map((t) => ({ slug: t.slug }));
@@ -56,7 +71,13 @@ export default async function FicheTerrainPage({ params }: { params: Promise<{ s
         </div>
       </div>
 
-      <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <CardImage
+        src={IMAGE_PAR_TERRAIN[terrain.slug] ?? IMAGES.terrain1}
+        ratio="aspect-[21/9]"
+        className="mt-10 rounded-2xl"
+      />
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <CarteTerrain ville={terrain.ville} quartier={terrain.quartier} />
 
         <div>
@@ -106,7 +127,7 @@ export default async function FicheTerrainPage({ params }: { params: Promise<{ s
           <h2 className="font-display text-2xl">Terrains proches</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {proches.map((t) => (
-              <Link key={t.slug} href={`/terrains/${t.slug}`} className="rounded-2xl border border-ebene/10 p-5 hover:border-laterite/50">
+              <Link key={t.slug} href={`/terrains/${t.slug}`} className="card-elevated p-5">
                 <h3 className="font-display text-lg">
                   {t.ville} — {t.quartier}
                 </h3>

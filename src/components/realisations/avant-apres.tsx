@@ -2,13 +2,18 @@
 
 import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { IMAGES, img } from "@/lib/images";
 
 export function AvantApres({
   ville,
-  avantLabel = "Terrain nu — démonstration",
-  apresLabel = "Maison livrée — démonstration",
+  avantImage = IMAGES.chantier2,
+  apresImage = IMAGES.maisonDusk,
+  avantLabel = "Terrain et chantier — photo d'illustration",
+  apresLabel = "Maison livrée — photo d'illustration",
 }: {
   ville: string;
+  avantImage?: string;
+  apresImage?: string;
   avantLabel?: string;
   apresLabel?: string;
 }) {
@@ -34,30 +39,42 @@ export function AvantApres({
   return (
     <div
       ref={containerRef}
-      className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-2xl border border-ebene/10"
+      className="relative aspect-[16/10] w-full select-none overflow-hidden rounded-2xl border border-ebene/10 shadow-[0_20px_48px_-20px_rgba(23,20,18,0.35)]"
       onPointerMove={(e) => dragging.current && updateFromClientX(e.clientX)}
       onPointerUp={() => (dragging.current = false)}
       onPointerLeave={() => (dragging.current = false)}
     >
-      {/* Après : maison livrée, en fond, chaud */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-sable via-aubier to-sable/60">
-        <span className="font-mono-plan text-[11px] uppercase tracking-widest text-ebene/50">Après</span>
-        <span className="font-display text-2xl text-ebene">{apresLabel}</span>
-        <span className="font-mono-plan text-xs text-ebene/60">{ville}</span>
+      {/* Après : maison livrée, en fond */}
+      <div className="absolute inset-0">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img(apresImage, 1200)} alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ebene/80 via-ebene/10 to-transparent" />
+        <div className="absolute bottom-4 right-4 text-right">
+          <span className="font-mono-plan text-[11px] uppercase tracking-widest text-sable">Après</span>
+          <p className="font-display text-lg text-aubier">{apresLabel}</p>
+        </div>
       </div>
 
-      {/* Avant : terrain nu, révélé par le curseur, sombre */}
+      {/* Avant : chantier, révélé par le curseur */}
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-ebene via-ebene to-beton/40"
+        className="absolute inset-0"
         style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
       >
-        <span className="font-mono-plan text-[11px] uppercase tracking-widest text-sable/70">Avant</span>
-        <span className="font-display text-2xl text-aubier">{avantLabel}</span>
-        <span className="font-mono-plan text-xs text-aubier/60">{ville}</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={img(avantImage, 1200)} alt="" className="h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ebene/80 via-ebene/10 to-transparent" />
+        <div className="absolute bottom-4 left-4">
+          <span className="font-mono-plan text-[11px] uppercase tracking-widest text-sable">Avant</span>
+          <p className="font-display text-lg text-aubier">{avantLabel}</p>
+        </div>
       </div>
 
+      <p className="absolute left-4 top-4 rounded-full bg-ebene/60 px-3 py-1 font-mono-plan text-[10px] uppercase tracking-wider text-aubier backdrop-blur-sm">
+        {ville}
+      </p>
+
       {/* Poignée */}
-      <div className="absolute inset-y-0 w-px bg-aubier" style={{ left: `${position}%` }}>
+      <div className="absolute inset-y-0 w-0.5 bg-aubier" style={{ left: `${position}%` }}>
         <div
           role="slider"
           tabIndex={0}
@@ -71,8 +88,8 @@ export function AvantApres({
             (e.target as HTMLElement).setPointerCapture(e.pointerId);
           }}
           className={cn(
-            "absolute left-1/2 top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize",
-            "items-center justify-center rounded-full border border-ebene/20 bg-aubier text-ebene shadow-md",
+            "absolute left-1/2 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize",
+            "items-center justify-center rounded-full border border-ebene/10 bg-aubier text-ebene shadow-lg",
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-laterite"
           )}
         >
@@ -82,7 +99,7 @@ export function AvantApres({
         </div>
       </div>
 
-      <p className="absolute bottom-3 right-3 font-mono-plan text-[10px] uppercase tracking-wider text-ebene/40">
+      <p className="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono-plan text-[10px] uppercase tracking-wider text-aubier/70">
         Glisser pour comparer
       </p>
     </div>

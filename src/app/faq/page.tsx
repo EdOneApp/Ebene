@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/page-hero";
 import { FaqAccordion } from "@/components/faq/faq-accordion";
+import { IMAGES } from "@/lib/images";
 
 export const metadata: Metadata = {
   title: "Questions fréquentes",
@@ -15,6 +16,7 @@ export default function FaqPage() {
         kicker="FAQ"
         titre="Questions fréquentes"
         description="Les réponses les plus utiles, classées par thème. Cliquez sur une question pour la déplier."
+        image={IMAGES.interieur2}
       />
       <section className="mx-auto max-w-3xl px-6 py-16 sm:px-12">
         <FaqAccordion />
