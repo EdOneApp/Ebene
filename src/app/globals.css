@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --color-ebene: #171412;
+  --color-aubier: #efe8da;
+  --color-laterite: #b4472b;
+  --color-bleu-plan: #1f3c5b;
+  --color-sable: #c8b183;
+  --color-beton: #8e8f8b;
+
+  --background: var(--color-aubier);
+  --foreground: var(--color-ebene);
+}
+
+@theme inline {
+  --color-ebene: var(--color-ebene);
+  --color-aubier: var(--color-aubier);
+  --color-laterite: var(--color-laterite);
+  --color-bleu-plan: var(--color-bleu-plan);
+  --color-sable: var(--color-sable);
+  --color-beton: var(--color-beton);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: "Clash Display", "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "General Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-sable) transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-laterite);
+  color: var(--color-aubier);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-laterite);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-plan {
+  font-family: var(--font-mono);
+}
+
+/* Immersive scene track: snap-scroll full-screen sections driven by GSAP scrub */
+.scene-track {
+  position: relative;
+}
+
+.scene {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
