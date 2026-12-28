@@ -82,6 +82,10 @@ body {
 }
 
 /* Trame plan d'architecte — grille or à faible opacité. */
+.eb-stripes {
+  background-image: repeating-linear-gradient(-45deg, var(--color-laterite) 0 14px, var(--color-ebene) 14px 28px);
+}
+
 .eb-blueprint {
   background-image:
     linear-gradient(rgba(204, 158, 79, 0.1) 1px, transparent 1px),

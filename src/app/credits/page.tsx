@@ -10,9 +10,12 @@ const REGISTRE = [
   { besoin: "Portraits de Florent", source: "En attente — ses propres photos ou une séance dédiée", condition: "Accord écrit requis" },
   { besoin: "Vidéos de chantier et conseils", source: "En attente — lecteur officiel YouTube, Facebook ou Instagram", condition: "Intégration seulement, sans copie du fichier" },
   { besoin: "Chantiers et maisons livrées", source: "En attente — archives de Florent, puis tournage sur site", condition: "Accord du propriétaire requis" },
-  { besoin: "Ambiances et matières", source: "Aucune image externe utilisée dans cette démonstration", condition: "Banque payante ou libre de droits en production" },
+  { besoin: "Ambiances, matières, terrains, maisons", source: "Unsplash (licence Unsplash, usage commercial autorisé, filtre « gratuit »)", condition: "Jamais présentées comme un chantier réalisé par Ébène" },
+  { besoin: "Vidéos d'ambiance (grue, villa, maçons)", source: "Pexels (licence Pexels, usage commercial autorisé)", condition: "Jamais présentées comme un chantier réalisé par Ébène" },
+  { besoin: "Bande-son du site", source: "Piste partagée avec un autre site du même studio", condition: "Réutilisation autorisée par le développeur, bouton « couper le son » toujours visible" },
   { besoin: "Maisons, plans, coupes, maquette 3D", source: "Modèle 3D créé pour Ébène (React Three Fiber / Three.js)", condition: "Propriété cédée au client en production" },
-  { besoin: "Typographies", source: "Clash Display et General Sans (Fontshare), Martian Mono (Google Fonts)", condition: "Licences libres respectives" },
+  { besoin: "Typographies", source: "Oswald et Montserrat (Google Fonts), Martian Mono (Google Fonts)", condition: "Licences libres (SIL Open Font License)" },
+  { besoin: "Données géographiques (carte de Côte d'Ivoire)", source: "Natural Earth (domaine public), via le pack world-atlas", condition: "Aucune restriction" },
   { besoin: "Articles de presse cités", source: "Titre et lien uniquement (ex. Trends, Wikipédia)", condition: "Pas de reprise de photo ni d'article" },
 ];
 

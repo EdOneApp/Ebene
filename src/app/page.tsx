@@ -3,10 +3,13 @@ import {
   CallToAction,
   Diaspora,
   Figures,
-  FlorentTeaser,
-  ModelesTeaser,
+  FlorentSection,
+  Lotissements,
+  Manifesto,
+  Poles,
   Process,
   RealisationsTeaser,
+  Renovation,
   ServicesMarquee,
   Statement,
 } from "@/components/home/sections";
@@ -17,12 +20,15 @@ export default function HomePage() {
       <Hero />
       <ServicesMarquee />
       <Statement />
+      <Poles />
       <Process />
-      <ModelesTeaser />
+      <Lotissements />
       <Figures />
-      <FlorentTeaser />
-      <RealisationsTeaser />
+      <Manifesto />
+      <Renovation />
       <Diaspora />
+      <FlorentSection />
+      <RealisationsTeaser />
       <CallToAction />
     </>
   );

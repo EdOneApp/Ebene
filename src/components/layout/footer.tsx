@@ -19,6 +19,7 @@ const COLONNES = [
       { href: "/florent", label: "Florent" },
       { href: "/videos", label: "Vidéos" },
       { href: "/journal", label: "Journal" },
+      { href: "/diaspora", label: "Diaspora" },
       { href: "/faq", label: "Questions fréquentes" },
     ],
   },
@@ -33,6 +34,7 @@ const COLONNES = [
       { href: "/accessibilite", label: "Accessibilité" },
       { href: "/estimations-et-visuels", label: "Estimations et visuels" },
       { href: "/credits", label: "Crédits" },
+      { href: "/charte", label: "Charte graphique" },
     ],
   },
 ];
